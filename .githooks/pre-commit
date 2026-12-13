@@ -1,0 +1,11 @@
+#!/usr/bin/env sh
+# Block commits that contain secrets (SEC-1).
+# Enable once per clone:  git config core.hooksPath .githooks
+set -e
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks is not installed, so the secret scan cannot run." >&2
+  echo "Install it: https://github.com/gitleaks/gitleaks#installing (v8.30+)" >&2
+  echo "To skip this once (not recommended): git commit --no-verify" >&2
+  exit 1
+fi
+exec gitleaks git --pre-commit --staged --redact --verbose --config .gitleaks.toml .

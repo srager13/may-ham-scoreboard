@@ -1,0 +1,12 @@
+# gitleaks configuration (SEC-1). Extends the built-in rule set.
+title = "may-ham-scoreboard"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Committed third-party code and build output (removed under HYG-1)"
+paths = [
+  '''mayhamapi/frontend/node_modules/''',
+  '''mayhamapi/static/''',
+]

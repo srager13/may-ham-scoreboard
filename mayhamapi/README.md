@@ -82,6 +82,16 @@ JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
 GIN_MODE=debug
 ```
 
+## Secret scanning
+
+Commits are scanned for secrets with [gitleaks](https://github.com/gitleaks/gitleaks) in CI (`.github/workflows/gitleaks.yml`, full history) and, locally, by a pre-commit hook. Install gitleaks v8.30+, then enable the hook once per clone from the repo root:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Never commit `.env*` files (other than `.env.example`), and never log configuration values. See `docs/runbooks/sec-1-rotation.md` for how to rotate secrets.
+
 ## API Endpoints
 
 ### Authentication
