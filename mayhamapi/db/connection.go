@@ -27,7 +27,7 @@ func NewConnection() (*DB, error) {
 	dsn := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=%s",
 		dbHost, dbPort, dbUser, dbPassword, dbName, sslMode)
 
-	log.Print(dsn)
+	log.Printf("Connecting to Postgres at %s:%s/%s (sslmode=%s)", dbHost, dbPort, dbName, sslMode)
 
 	db, err := sql.Open("postgres", dsn)
 	if err != nil {
@@ -138,8 +138,11 @@ func runMigrationIfNeeded(db *DB, path string) error {
 func getEnvWithDefault(key, defaultValue string) string {
 	if val, set := os.LookupEnv(key); !set {
 		log.Printf("%s is not set", key)
+	} else if val == "" {
+		log.Printf("%s is set but empty", key)
 	} else {
-		log.Printf("%s is set to %s", key, val)
+		// Never log the value: keys such as DB_PASSWORD are secrets.
+		log.Printf("%s is set", key)
 	}
 	if value := os.Getenv(key); value != "" {
 		return value

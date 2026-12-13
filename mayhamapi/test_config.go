@@ -345,13 +345,10 @@ func TestMain(m *testing.M) {
 	// .env.test). We use Overload to ensure variables from the test file
 	// override variables exported by the parent process (for example when
 	// deploy.sh already sourced .env.production).
-	// Debug: print DB_PASSWORD before and after Overload so we can verify behavior
-	// when tests are invoked from a process that already exported production envs.
-	fmt.Printf("[TESTMAIN] before overload DB_PASSWORD=%q\n", os.Getenv("DB_PASSWORD"))
 	if err := godotenv.Overload(envFile); err != nil {
 		fmt.Printf("[TESTMAIN] godotenv.Overload error: %v\n", err)
 	}
-	fmt.Printf("[TESTMAIN] after overload DB_PASSWORD=%q (ENV_FILE=%s)\n", os.Getenv("DB_PASSWORD"), envFile)
+	fmt.Printf("[TESTMAIN] loaded ENV_FILE=%s\n", envFile)
 
 	os.Exit(m.Run())
 }
