@@ -71,7 +71,7 @@ sudo grep -rlE 'password=|is set to' /var/log/golf-tournament 2>/dev/null   # re
 ## 6. Make the gitleaks history scan pass
 
 The old key is still in git history. History isn't rewritten: the repo goes to maintenance and then archive (HYG-1), and a revoked key is worthless.
-**Only after step 2.5 is done**, add these fingerprints to `.gitleaksignore` at the repo root and commit:
+**Only after step 2.5 is done**, add these fingerprints to a separate `.gitleaksignore` file at the repo root (not `.gitleaks.toml`: they aren't TOML) and commit:
 
 ```
 # GOLF_COURSE_API_KEY committed 2026-01-10; revoked and rotated <date> (SEC-1)
@@ -81,7 +81,7 @@ The old key is still in git history. History isn't rewritten: the repo goes to m
 5aea1286e98fdc5407421eb6dc7fbb5a63fbb805:QUICK_START_DEPLOYMENT.md:generic-api-key:73
 ```
 
-Check: `gitleaks git --redact --config .gitleaks.toml .` exits 0.
+Check: `gitleaks git --redact --config .gitleaks.toml .` exits 0. This needs gitleaks **8.25 or later**: the Ubuntu apt package (8.16) has no `git` subcommand and doesn't understand `[[allowlists]]`. Install the release binary that CI pins (8.30.1) into `/usr/local/bin`.
 
 ## 7. GitHub settings
 
