@@ -137,15 +137,26 @@ const TournamentLeaderboard = ({ tournamentId }: { tournamentId: string }) => {
             // If we couldn't fetch a pairing, synthesize a minimal pairing object
             const pairingObj: Pairing =
               pairing ||
-              ({
+              {
                 id: groupKey,
                 round_id: matches[0].round_id,
                 pairing_number: 0,
                 status: 'in_progress',
-                players: matches[0].players || [],
+                players: (matches[0].players || []).map((player) => {
+                  const timestamp = new Date().toISOString();
+                  return {
+                    id: player.id,
+                    pairing_id: groupKey,
+                    user_id: player.user_id,
+                    team_id: player.team_id,
+                    player_order: player.player_order,
+                    user: player.user,
+                    created_at: timestamp
+                  };
+                }),
                 created_at: new Date().toISOString(),
                 updated_at: new Date().toISOString()
-              } as Pairing);
+              };
 
             // Enrich each match with hole_results when available
             const matchResults: MatchWithResults[] = await Promise.all(
